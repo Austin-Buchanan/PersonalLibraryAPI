@@ -1,0 +1,6 @@
+@PersonalLibraryAPI_HostAddress = http://localhost:5115
+
+GET {{PersonalLibraryAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
