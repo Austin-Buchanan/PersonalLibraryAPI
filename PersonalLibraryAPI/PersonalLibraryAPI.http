@@ -1,6 +1,14 @@
-@PersonalLibraryAPI_HostAddress = http://localhost:5115
+@rootURL = http://localhost:5115
 
-GET {{PersonalLibraryAPI_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{rootURL}}/api/books
+Content-Type: application/json
+{
+  "title": "Nine Stories",
+  "author": "J.D. Salinger",
+  "genre": "Fiction",
+  "location": "Hallway"
+}
 
 ###
+GET {{rootURL}}/api/books/1
+Accept: application/json
