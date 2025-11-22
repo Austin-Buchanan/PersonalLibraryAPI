@@ -3,12 +3,29 @@
 POST {{rootURL}}/api/books
 Content-Type: application/json
 {
-  "title": "Nine Stories",
-  "author": "J.D. Salinger",
+  "title": "Test book",
+  "author": "Test author",
+  "genre": "Fiction",
+  "location": "Test room"
+}
+
+###
+GET {{rootURL}}/api/books/8
+Accept: application/json
+
+###
+GET {{rootURL}}/api/books
+Accept: application/json
+
+### 
+PUT {{rootURL}}/api/books/7
+Content-Type: application/json
+{
+  "title": "Stella Maris",
+  "author": "Cormac McCarthy",
   "genre": "Fiction",
   "location": "Hallway"
 }
 
 ###
-GET {{rootURL}}/api/books/1
-Accept: application/json
+DELETE {{rootURL}}/api/books/8

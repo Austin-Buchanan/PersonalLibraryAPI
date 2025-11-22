@@ -16,6 +16,12 @@ namespace PersonalLibraryAPI.Controllers
             _context = context;
         }
 
+        [HttpGet]
+        public async Task<ActionResult<List<Book>>> GetAllBooks()
+        {
+            return Ok(_context.Books.ToList());
+        }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<Book>> GetBookById(int id)
         {
@@ -34,7 +40,8 @@ namespace PersonalLibraryAPI.Controllers
             {
                 return BadRequest("Book data is required.");
             }
-            _context.Books.Add(new Book
+            
+            var result = _context.Books.Add(new Book
             {
                 Title = bookDto.Title,
                 Author = bookDto.Author,
@@ -42,7 +49,34 @@ namespace PersonalLibraryAPI.Controllers
                 Location = bookDto.Location
             });
             await _context.SaveChangesAsync();
-            return Ok();
+            return CreatedAtAction(nameof(GetBookById), new { id = result.Entity.Id }, result.Entity);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateBook(int id, BookDto bookDto)
+        {
+            var book = await _context.Books.FindAsync(id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+            book.Title = bookDto.Title;
+            book.Author = bookDto.Author;
+            book.Genre = bookDto.Genre;
+            book.Location = bookDto.Location;
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteBook(int id)
+        {
+            var book = await _context.Books.FindAsync(id);
+            if (book == null)
+                return NotFound();
+            _context.Books.Remove(book);
+            await _context.SaveChangesAsync();
+            return NoContent();
         }
     }
 }
